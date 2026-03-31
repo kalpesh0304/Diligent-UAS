@@ -1,0 +1,72 @@
+<core:FragmentDefinition
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:l="sap.ui.layout"
+    xmlns:f="sap.ui.layout.form"
+    xmlns:core="sap.ui.core"
+    xmlns="sap.m"
+    xmlns:layout="sap.ui.layout"
+    xmlns:uxap="sap.uxap"
+    xmlns:upload="sap.m.upload"
+>
+    <Table
+        id="SoD_Table"
+        items="{SoDHeaderModel>/SoDList}"
+        busy="{inputEnableModel>/busy}"
+    >
+        <headerToolbar>
+                <Toolbar>
+                <ToolbarSpacer/>
+                <SearchField width="30%">
+                </SearchField>
+                <Button
+                    icon="sap-icon://add"
+                    press="onSoDAddItem"
+                    enabled="true"
+                />
+            </Toolbar>
+        </headerToolbar>
+        <columns>
+            <Column>
+                <Text text="Rule ID" />
+            </Column>
+            <Column>
+                <Text text="Rule Name" />
+            </Column>
+            <Column>
+                <Text text="Description" />
+            </Column>
+            <Column>
+                <Text text="Valid From" />
+            </Column>
+            <Column>
+                <Text text="Valid To" />
+            </Column>
+            <Column width="5%" hAlign="Right" minScreenWidth="Tablet" demandPopin="true">
+             <Text text=""/>
+            </Column>
+
+            <Column width="5%" hAlign="Right" minScreenWidth="Tablet" demandPopin="true">
+             <Text text=""/>
+            </Column>
+
+            <Column width="5%" hAlign="Right" minScreenWidth="Tablet" demandPopin="true">
+             <Text text=""/>
+            </Column>
+        </columns>
+        <items>
+            <ColumnListItem>
+                <cells>
+                    <Text text="{SoDHeaderModel>SoD_ID}" />
+                    <Text text="{SoDHeaderModel>SoD_Name}" />
+                    <!-- <ObjectStatus text="{severity}" state="{statusState}"/> -->
+                    <Text text="{SoDHeaderModel>SoD_Desc}" />
+                    <DatePicker value="{SoDHeaderModel>SoD_Vf}" editable="false"/>
+                    <DatePicker value="{SoDHeaderModel>SoD_Vt}" editable="false"/>
+                    <Button press="onSoDitem" icon="sap-icon://indent" enabled="true"/>
+                    <Button press="onSoDchange" icon="sap-icon://edit" enabled="true"/>
+                    <Button press="onSoDdelete" icon="sap-icon://delete" enabled="true"/>
+                </cells>
+            </ColumnListItem>
+        </items>
+    </Table>
+</core:FragmentDefinition>

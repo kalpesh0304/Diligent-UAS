@@ -1,0 +1,162 @@
+
+<core:FragmentDefinition
+ xmlns:mvc="sap.ui.core.mvc"
+    xmlns:l="sap.ui.layout"
+    xmlns:f1="sap.ui.layout.form"
+    xmlns:f="sap.f"
+	xmlns:fb="sap.ui.comp.filterbar"
+    xmlns:core="sap.ui.core"
+    xmlns="sap.m"
+    xmlns:co="sap.suite.ui.commons"
+    xmlns:layout="sap.ui.layout"
+    xmlns:uxap="sap.uxap"
+    xmlns:svm="sap.ui.comp.smartvariants"
+    xmlns:upload="sap.m.upload"
+   >
+<uxap:ObjectPageLayout
+                    upperCaseAnchorBar="false"
+                    showFooter="false"
+                >
+                    <uxap:sections>
+
+                    <uxap:ObjectPageSection
+                            titleUppercase="false"
+                            id="Role_Rep_Header"
+                            title="User Detail"
+                        >
+                            <uxap:subSections>
+                                <uxap:ObjectPageSubSection
+                                    titleUppercase="false"
+                                >
+
+
+
+            <Label text="User ID" />
+             <Input
+                value="{User_C>/SoD_ID}"
+                tooltip="{User_C>/SoD_ID}"
+                enabled="{inputEnableModel>/isInputEnabledUSS}"
+            />
+
+            <Label text="User Name" />
+             <Input
+                value="{User_C>/SoD_ID}"
+                tooltip="{User_C>/SoD_ID}"
+                enabled="{inputEnableModel>/isInputEnabledUSS}"
+            />
+
+
+
+
+            <Label text="System" />
+            <Select
+             selectedKey="{User_C>/System}"
+			items="{Sys>/}">
+		     <core:Item key="{Sys>key}" text="{Sys>Name}" />
+	        </Select>
+
+            <Button
+                icon = "sap-icon://add"
+                tooltip="Create"
+                text = "Create"
+                press="onuasrC"
+            />
+
+
+
+                                </uxap:ObjectPageSubSection>
+                            </uxap:subSections>
+                        </uxap:ObjectPageSection>
+
+
+                         <uxap:ObjectPageSection
+                            titleUppercase="false"
+                            id="Role_Add_Item"
+                            title="Role Addition"
+                        >
+                            <uxap:subSections>
+                                <uxap:ObjectPageSubSection
+                                    titleUppercase="false"
+                                >
+				<Table id="RoleAdd" items="{/role}">
+                 <headerToolbar>
+                <Toolbar>
+                <ToolbarSpacer/>
+                <Button
+                    icon="sap-icon://add"
+                    press="onRoleAdd"
+                    enabled="true"
+                />
+            </Toolbar>
+        </headerToolbar>
+                        <columns>
+                            <Column>
+                                <Text text="Role"/>
+                            </Column>
+                            <Column>
+                                <Text text="Name"/>
+                            </Column>
+                        </columns>
+                        <items>
+                            <ColumnListItem>
+                                <cells>
+                                    <Text text="{Role}"/>
+                                    <Text text="{Name}"/>
+                                </cells>
+                            </ColumnListItem>
+                        </items>
+                    </Table>
+
+
+                        </uxap:ObjectPageSubSection>
+                            </uxap:subSections>
+                        </uxap:ObjectPageSection>
+
+
+
+
+                         <uxap:ObjectPageSection
+                            titleUppercase="false"
+                            id="Cr"
+                            title="WorkFlow Status"
+                        >
+                            <uxap:subSections>
+                                <uxap:ObjectPageSubSection
+                                    titleUppercase="false"
+                                >
+
+
+
+           <Table id="WrkS" items="{/role}">
+                        <columns>
+                            <Column>
+                                <Text text="Status"/>
+                            </Column>
+                            <Column>
+                                <Text text="Pending With"/>
+                            </Column>
+                        </columns>
+                        <items>
+                            <ColumnListItem>
+                                <cells>
+                                    <Text text="{Role}"/>
+                                    <Text text="{Name}"/>
+                                </cells>
+                            </ColumnListItem>
+                        </items>
+                    </Table>
+    
+
+
+
+
+                                </uxap:ObjectPageSubSection>
+                            </uxap:subSections>
+                        </uxap:ObjectPageSection>
+
+    </uxap:sections>
+
+ </uxap:ObjectPageLayout>
+
+
+ </core:FragmentDefinition>

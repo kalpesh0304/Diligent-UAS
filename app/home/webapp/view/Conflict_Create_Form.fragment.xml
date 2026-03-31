@@ -1,0 +1,122 @@
+<core:FragmentDefinition
+ xmlns:mvc="sap.ui.core.mvc"
+    xmlns:l="sap.ui.layout"
+    xmlns:f="sap.ui.layout.form"
+    xmlns:core="sap.ui.core"
+    xmlns:m="sap.m"
+    xmlns:layout="sap.ui.layout"
+    xmlns:uxap="sap.uxap"
+    xmlns:upload="sap.m.upload"
+   >
+   <m:Dialog
+      id="CoN_form"
+      title="Conflict Entry">
+
+
+       <f:SimpleForm
+        editable="true"
+        layout="ColumnLayout"
+        id="ss1"
+        columnsM="2"
+        columnsL="3"
+        columnsXL="4"
+        busy="{inputEnableModel>/busy}"
+    >
+        <f:content>
+            <m:Label text="{i18n>CoN_ID}" />
+            <m:Input
+                value="{SoD_Item>/ConfId}"
+                tooltip="{SoD_Item>/ConfId}"
+                enabled="{inputEnableModel>/isInputEnabledCID}"
+            />
+
+            <m:Label text="{i18n>ConfName}" />
+            <m:Input
+                value="{SoD_Item>/ConfName}"
+                tooltip="{SoD_Item>/ConfName}"
+                enabled="{inputEnableModel>/isInputEnabledC}"
+            />
+
+            <m:Label text="{i18n>RiskCat}" />
+            <m:Select
+             selectedKey="{SoD_Item>/RiskCat}"
+			items="{AuthhCat>/}">
+		     <core:Item key="{AuthhCat>key}" text="{AuthhCat>Name}" />
+	        </m:Select>
+
+           
+
+
+
+            <m:Label text="{i18n>AuthVal1}" />
+            <m:Input
+                value="{SoD_Item>/AuthVal1}"
+                tooltip="{SoD_Item>/AuthVal1}"
+                enabled="{inputEnableModel>/isInputEnabledC}"
+            />
+
+
+            <m:Label text="{i18n>AuthActvt1}" />
+            <m:Select
+             selectedKey="{SoD_Item>/AuthActvt1}"
+			items="{Avt>/}">
+		     <core:Item key="{Avt>key}" text="{Avt>Name}" />
+	        </m:Select>
+
+
+           <m:Label text="{i18n>AuthTyp1}" />
+            <m:Select
+             selectedKey="{SoD_Item>/AuthTyp1}"
+			items="{AuthhTyp>/}">
+		     <core:Item key="{AuthhTyp>key}" text="{AuthhTyp>Name}" />
+	        </m:Select>
+
+
+           
+
+            <m:Label text="{i18n>AuthVal2}" />
+            <m:Input
+                value="{SoD_Item>/AuthVal2}"
+                tooltip="{SoD_Item>/AuthVal2}"
+                enabled="{inputEnableModel>/isInputEnabledC}"
+            />
+
+
+            <m:Label text="{i18n>AuthActvt2}" />
+            <m:Select
+             selectedKey="{SoD_Item>/AuthActvt2}"
+			items="{Avt>/}">
+		     <core:Item key="{Avt>key}" text="{Avt>Name}" />
+	        </m:Select>
+
+
+        <m:Label text="{i18n>AuthTyp2}" />
+            <m:Select
+             selectedKey="{SoD_Item>/AuthTyp2}"
+			items="{AuthhTyp>/}">
+		     <core:Item key="{AuthhTyp>key}" text="{AuthhTyp>Name}" />
+	        </m:Select>
+
+
+
+        </f:content>
+    </f:SimpleForm>
+
+      
+    
+     <m:beginButton>
+      <m:Button
+            text="Save"
+            press=".onCoNSave"/>
+     </m:beginButton>
+   
+     <m:endButton>
+       <m:Button
+            text="Cancel"
+            press=".onCloseCoNDialog"/>
+     </m:endButton>
+    
+        
+    </m:Dialog>
+   
+</core:FragmentDefinition>

@@ -1,0 +1,49 @@
+<core:FragmentDefinition
+   xmlns="sap.m"
+   xmlns:uxap="sap.uxap"
+   xmlns:core="sap.ui.core">
+      <uxap:ObjectPageLayout
+                    upperCaseAnchorBar="false"
+                    showFooter="false"
+                >
+                    <uxap:sections>
+
+                     <uxap:ObjectPageSection
+                            titleUppercase="false"
+                            id="SOD_C_Item_H"
+                            title="Header"
+                        >
+                            <uxap:subSections>
+                                <uxap:ObjectPageSubSection
+                                    titleUppercase="false"
+                                >
+                                    <core:Fragment
+                                        fragmentName="diligent.com.uas.home.view.Sodrule_Create"
+                                        type="XML"
+                                    />
+                                </uxap:ObjectPageSubSection>
+                            </uxap:subSections>
+                        </uxap:ObjectPageSection>
+
+                        <uxap:ObjectPageSection
+                            titleUppercase="false"
+                            id="SOD_C_Item_I"
+                            title="Item"
+                        >
+                            <uxap:subSections>
+                                <uxap:ObjectPageSubSection
+                                    titleUppercase="false"
+                                >
+                                    <core:Fragment
+                                        fragmentName="diligent.com.uas.home.view.Sodrule_Create_Item"
+                                        type="XML"
+                                    />
+                                </uxap:ObjectPageSubSection>
+                            </uxap:subSections>
+                        </uxap:ObjectPageSection>
+
+                    </uxap:sections>
+
+     </uxap:ObjectPageLayout>
+       
+</core:FragmentDefinition>

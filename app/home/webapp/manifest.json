@@ -17,11 +17,25 @@
     },
     "dataSources": {
       "mainService": {
-        "uri": "/odata/v4/main/",
+        "uri": "/odata/v2/main/",
         "type": "OData",
         "settings": {
           "annotations": [],
-          "odataVersion": "4.0"
+          "odataVersion": "2.0"
+        }
+      }
+    },
+    "crossNavigation": {
+      "inbounds": {
+        "UAS-manage": {
+          "semanticObject": "UAS",
+          "action": "manage",
+          "title": "{{UAS-manage.flpTitle}}",
+          "icon": "sap-icon://validate",
+          "signature": {
+            "parameters": {},
+            "additionalParameters": "allowed"
+          }
         }
       }
     }
@@ -62,7 +76,7 @@
           "bundleName": "diligent.com.uas.home.i18n.i18n"
         }
       },
-      "": {
+      "mainService": {
         "dataSource": "mainService",
         "preload": true,
         "settings": {
@@ -110,5 +124,9 @@
       "type": "XML",
       "id": "App"
     }
+  },
+  "sap.cloud": {
+    "public": true,
+    "service": "diligentcomuashome"
   }
 }

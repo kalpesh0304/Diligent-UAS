@@ -1,0 +1,87 @@
+<core:FragmentDefinition
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:l="sap.ui.layout"
+    xmlns:f="sap.ui.layout.form"
+    xmlns:core="sap.ui.core"
+    xmlns="sap.m"
+    xmlns:layout="sap.ui.layout"
+    xmlns:uxap="sap.uxap"
+    xmlns:upload="sap.m.upload"
+>
+    <HBox>
+        <GenericTile
+            class="sapUiTinyMarginBegin sapUiTinyMarginTop tileLayout"
+            tileIcon=""
+            header="Role Conflicts"
+            subheader=""
+            press="onReprolepress"
+        >
+            <TileContent
+                unit=""
+                footer=""
+            >
+                <ImageContent src="sap-icon://collections-insight" />
+            </TileContent>
+        </GenericTile>
+
+        <GenericTile
+            class="sapUiTinyMarginBegin sapUiTinyMarginTop tileLayout"
+            tileIcon=""
+            header="User Level Conflicts"
+            subheader=""
+            press="onUserpress"
+        >
+            <TileContent
+                unit=""
+                footer=""
+            >
+                <ImageContent src="sap-icon://alert" />
+            </TileContent>
+        </GenericTile>
+
+        <GenericTile
+            class="sapUiTinyMarginBegin sapUiTinyMarginTop tileLayout"
+            tileIcon=""
+            header="User-Role Conflicts"
+            subheader=""
+            press="onURpress"
+        >
+            <TileContent
+                unit=""
+                footer=""
+            >
+                <ImageContent src="sap-icon://role" />
+            </TileContent>
+        </GenericTile>
+
+        <GenericTile
+            class="sapUiTinyMarginBegin sapUiTinyMarginTop tileLayout"
+            tileIcon=""
+            header="Dormant User Access"
+            subheader=""
+            press="onDorpress"
+        >
+            <TileContent
+                unit=""
+                footer=""
+            >
+                <ImageContent src="sap-icon://accessibility" />
+            </TileContent>
+        </GenericTile>
+
+        <GenericTile
+            class="sapUiTinyMarginBegin sapUiTinyMarginTop tileLayout"
+            tileIcon=""
+            header="Terminated User Access"
+            subheader=""
+            press="onTerpress"
+        >
+            <TileContent
+                unit=""
+                footer=""
+            >
+                <ImageContent src="sap-icon://sys-cancel" />
+            </TileContent>
+        </GenericTile>
+    </HBox>
+</core:FragmentDefinition>

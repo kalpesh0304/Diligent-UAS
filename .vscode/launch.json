@@ -12,6 +12,8 @@
         "--with-mocks",
         "--in-memory?"
       ],
+      "console": "internalConsole",
+      "internalConsoleOptions": "openOnSessionStart",
       "skipFiles": [
         "<node_internals>/**"
       ]

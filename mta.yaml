@@ -6,20 +6,73 @@ modules:
 - name: User_Access_Shield_Tool-srv
   type: nodejs
   path: gen/srv
+  properties:
+    SAP_JWT_TRUST_ACL: '[{"clientid":"*","identityzone":"*"}]'
   requires:
   - name: User_Access_Shield_Tool-auth
   - name: User_Access_Shield_Tool-connectivity
   - name: User_Access_Shield_Tool-destination
+    parameters:
+      config:
+        xsuaa_instance_name: User_Access_Shield_Tool-auth
   provides:
   - name: srv-api
     properties:
       srv-url: ${default-url}
   parameters:
     buildpack: nodejs_buildpack
+    disk-quota: 2G
+    memory: 256M
     readiness-health-check-http-endpoint: /health
     readiness-health-check-type: http
   build-parameters:
-    builder: npm
+    builder: npm-ci
+- name: diligentcomuashome-app-deployer
+  type: com.sap.application.content
+  path: gen
+  requires:
+  - name: User_Access_Shield_Tool-destination
+    # parameters:
+        #   content-target: true
+  - name: diligentcomuashome-html5-repo-host
+    parameters:
+      content-target: true
+      service-key:
+        name: diligentcomuashome-html5-repo-host-key
+  - name: User_Access_Shield_Tool-auth
+    parameters:
+      service-key:
+        name: User_Access_Shield_Tool-uaa-key
+  parameters:
+    content:
+      instance:
+        destinations:
+        - Name: diligentcomuashome_html_repo_host
+          ServiceInstanceName: diligentcomuashome-html5-service
+          ServiceKeyName: diligentcomuashome-repo-host-key
+          sap.cloud.service: diligentcomuashome
+        - Authentication: OAuth2UserTokenExchange
+          Name: User_Access_Shield_Tool_auth
+          ServiceInstanceName: User_Access_Shield_Tool-auth
+          sap.cloud.service: diligentcomuashome
+        existing_destinations_policy: update
+  build-parameters:
+    build-result: app/
+    requires:
+    - artifacts:
+      - diligentcomuashome.zip
+      name: diligentcomuashome
+      target-path: app/
+- name: diligentcomuashome
+  type: html5
+  path: app/home
+  build-parameters:
+    build-result: dist
+    builder: custom
+    commands:
+    - npm install
+    - npm run build:cf
+    supported-platforms: []
 - name: User_Access_Shield_Tool
   type: approuter.nodejs
   path: app/router
@@ -32,74 +85,49 @@ modules:
       url: ~{srv-url}
   - name: User_Access_Shield_Tool-auth
   - name: User_Access_Shield_Tool-destination
-  - name: User_Access_Shield_Tool-html5-runtime
+  - name: diligentcomuashome-html5-runtime
   provides:
   - name: app-api
     properties:
       app-protocol: ${protocol}
       app-uri: ${default-uri}
   parameters:
-    disk-quota: 256M
+    disk-quota: 1024MB
     keep-existing-routes: true
-    memory: 256M
-- name: User_Access_Shield_Tool-app-deployer
-  type: com.sap.application.content
-  path: gen
-  requires:
-  - name: User_Access_Shield_Tool-html5-repo-host
-    parameters:
-      content-target: true
-  build-parameters:
-    build-result: app/
-    requires:
-    - artifacts:
-      - home.zip
-      name: User_Access_Shield_Toolhome
-      target-path: app/
-    - artifacts:
-      - diligentcomuashome.zip
-      name: diligentcomuashome
-      target-path: app//
-- name: User_Access_Shield_Toolhome
-  type: html5
-  path: app/home
-  build-parameters:
-    build-result: dist
-    builder: custom
-    commands:
-    - npm ci
-    - npm run build
-    supported-platforms: []
-- name: diligentcomuashome
-  type: html5
-  path: app/home
-  build-parameters:
-    build-result: dist
-    builder: custom
-    commands:
-    - npm install
-    - npm run build:cf
-    supported-platforms: []
+    memory: 1024MB
+
+# - name: diligentcomuashome-app-content
+#   type: com.sap.application.content
+#   path: .
+#   requires:
+#   - name: diligentcomuashome-html5-repo-host
+#     parameters:
+#       content-target: true
+#   build-parameters:
+#     build-result: app/
+#     requires:
+#     - artifacts:
+#       - diligentcomuashome.zip
+#       name: diligentcomuashome
+#       target-path: app/
+
 resources:
-- name: User_Access_Shield_Tool-auth
+- name: diligentcomuashome-html5-repo-host
   type: org.cloudfoundry.managed-service
   parameters:
-    config:
-      tenant-mode: dedicated
-      xsappname: User_Access_Shield_Tool-${org}-${space}
-    path: ./xs-security.json
-    service: xsuaa
-    service-plan: application
-- name: User_Access_Shield_Tool-connectivity
+    service: html5-apps-repo
+    service-name: diligentcomuashome-html5-service
+    service-plan: app-host
+- name: diligentcomuashome-html5-runtime
   type: org.cloudfoundry.managed-service
   parameters:
-    service: connectivity
-    service-plan: lite
+    service: html5-apps-repo
+    service-plan: app-runtime
 - name: User_Access_Shield_Tool-destination
   type: org.cloudfoundry.managed-service
   parameters:
     config:
-      HTML5Runtime_enabled: false
+      HTML5Runtime_enabled: true
       init_data:
         instance:
           destinations:
@@ -110,17 +138,22 @@ resources:
             URL: https://ui5.sap.com
           existing_destinations_policy: update
     service: destination
+    service-name: User_Access_Shield_Tool-destination
     service-plan: lite
-- name: User_Access_Shield_Tool-html5-repo-host
+- name: User_Access_Shield_Tool-auth
   type: org.cloudfoundry.managed-service
   parameters:
-    service: html5-apps-repo
-    service-plan: app-host
-- name: User_Access_Shield_Tool-html5-runtime
+    config:
+      tenant-mode: dedicated
+      xsappname: User_Access_Shield_Tool
+    path: ./xs-security.json
+    service: xsuaa
+    service-plan: application
+- name: User_Access_Shield_Tool-connectivity
   type: org.cloudfoundry.managed-service
   parameters:
-    service: html5-apps-repo
-    service-plan: app-runtime
+    service: connectivity
+    service-plan: lite
 parameters:
   deploy_mode: html5-repo
   enable-parallel-deployments: true

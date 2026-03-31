@@ -2,19 +2,19 @@
 <HBox>
 					<GenericTile class="sapUiTinyMarginBegin sapUiTinyMarginTop tileLayout" header="Active Conflicts" subheader="" press="press">
 						<TileContent unit="+3" footer="Since Yesterday">
-							<NumericContent scale="" value="28" valueColor="Error" indicator="None" withMargin="false" />
+							<NumericContent scale="" value="136" valueColor="Error" indicator="None" withMargin="false" />
 						</TileContent>
 					</GenericTile>
 
 					<GenericTile class="sapUiTinyMarginBegin sapUiTinyMarginTop tileLayout" header="Active Rules" subheader="" press="press">
 						<TileContent unit="" footer="Updated 2hr ago">
-						<NumericContent scale="" value="156" valueColor="Good" indicator="None" withMargin="false" />
+						<NumericContent scale="" value="4" valueColor="Good" indicator="None" withMargin="false" />
 						</TileContent>
 					</GenericTile>
 
 					<GenericTile class="sapUiTinyMarginBegin sapUiTinyMarginTop tileLayout" header="System Connected" subheader="" press="press">
 						<TileContent unit="" footer="All System Operational">
-						<NumericContent scale="" value="2" valueColor="Good" indicator="None" withMargin="false" />
+						<NumericContent scale="" value="1" valueColor="Good" indicator="None" withMargin="false" />
 						</TileContent>
 					</GenericTile>
 </HBox>

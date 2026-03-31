@@ -1,0 +1,325 @@
+
+
+
+@user=alice
+@password=alice
+@url=http://localhost:4004
+# Fetch Attachments
+# GET {{url}}/odata/v2/etender-mstr/Attachments(ID='3000000011',app_typ='tenderinput',gid='13bd2ba0-72e7-4115-8753-9fef515f0ced')/content
+# Authorization: Basic {{user}}:{{password}}
+# Content-Type: application/json
+
+# ### Step 1: Create File Metadata Entry
+# POST {{url}}/odata/v2/main/Rule_Head
+# Authorization: Basic {{user}}:{{password}}
+# Content-Type: application/json
+
+# { 
+#     "RuleId": "3000022859", 
+#     "RuleName": "sdsd", 
+#     "RuleDesc": "dsds"
+# }
+
+
+
+
+# GET {{url}}/odata/v2/main/Rule_Item?$filter=RuleId eq 'D001' &$top=100&$skip=200
+# Authorization: Basic {{user}}:{{password}}
+
+GET {{url}}/odata/v2/main/Rule_Conf_Rep
+# ?$filter=RuleId eq 'D001' &$top=100&$skip=200
+Authorization: Basic {{user}}:{{password}}
+
+
+# POST {{url}}/odata/v2/main/downloadRCExcel
+# Authorization: Basic {{user}}:{{password}}
+
+### Step 1: Upload File Content to the Created Entity
+# PUT  {{url}}/odata/v2/etender-mstr/Attachments(ID='3000022382',app_typ='ceg',gid='')/content
+# Authorization: Basic {{user}}:{{password}}
+# Content-Type: image/png
+# Content-Disposition: attachment; filename="test.png"
+# filename:RR2.png
+# mimeType:image/png
+# app_typ:ceg
+# header:{ "ID": "3000022859","filename": "test4.png","mimeType":"image/png","INTERACTION_ID":"3000022859" }
+# { "ID": "3000022859", 
+#   "filename": "test4.png", 
+#    "mimeType":"image/png",
+#     "INTERACTION_ID":"3000022859"
+# }
+
+< ./t2.png
+
+
+
+
+
+# Authorization: Basic {{user}}:{{password}}
+
+
+
+### Step 2: Upload File Content to the Created Entity
+# GET {{url}}/odata/v2/etender-mstr/Attachments(ID='3000022849',app_typ='ceg',gid='fdfdfdfd')
+# GET {{url}}/odata/v2/etender-mstr/EtenderMstr(PurchaseNo='3000021477')?$expand=attachments($filter=app_typ eq 'pqc')
+
+# GET {{url}}/odata/v2/etender-mstr/EtenderMstr(PurchaseNo='3000022240')?$expand=bid_evalution,bid_evalution/PQC_Itm
+# GET {{url}}/odata/v2/etender-mstr/EtenderMstr(PurchaseNo='3000022240')?$expand=price_bid_op,price_bid_op/price_bid_op_itm
+# Authorization: Basic {{user}}:{{password}}
+
+# GET   {{url}}/odata/v2/etender-mstr/PO_Off_Header('vinod_m@mrpl.co.in')
+# GET   {{url}}/odata/v2/etender-mstr/Process_Flow_Decision('3000022284')
+# Authorization: Basic {{user}}:{{password}}
+# DELETE {{url}}/odata/v2/etender-mstr/GMList_Item('3000022116')
+# GET  {{url}}/odata/v2/etender-mstr/PR_App_Upd(ID='3700000647',Level= 0,Emp_Code='00010059',status='Approved',comments='tt')
+GET {{url}}/odata/v2/etender-mstr/EtenderMstr(PurchaseNo='3000022282')?$expand=tenderinput
+# GET {{url}}/odata/v2/etender-mstr/EtenderMstr(PurchaseNo='3700000649')?$expand=tenderinput
+Authorization: Basic {{user}}:{{password}}
+                                #   EtenderMstr(PurchaseNo='3000022284')?$expand=bid_evalution, bid_evalution/PQC_Itm,  bid_evalution/BEC_Itm,  bid_evalution/fin_Itm
+# Authorization: Basic {{user}}:{{password}}
+
+#  GET   {{url}}/odata/v2/etender-mstr/Previous_PO?$filter=Material eq '3000000575' and Plant eq 'PL01' and ID eq '3000022185'
+# Authorization: Basic {{user}}:{{password}}
+
+ GET   {{url}}/odata/v2/etender-mstr/TenderInp_PDF(ID='3000022284')/content
+Authorization: Basic {{user}}:{{password}}
+Content-Type: application/json
+# GET   {{url}}/odata/v2/etender-mstr/Final_link(ID='3300010510',Level= 0,Emp_Code='00010001')
+# GET   {{url}}/odata/v2/etender-mstr/Final_list/$metadata
+
+# GET   {{url}}/odata/v2/etender-mstr/Process_Flow_click(ID='3000000056',ProcessCode='E')
+
+# GET   {{url}}/odata/v2/etender-mstr/PO_App_Upd(ID='3000022178',ProcessCode='B',Level= 0,Emp_Code='00010059',status='Approved',comments='tt')
+# Authorization: Basic {{user}}:{{password}}
+
+# GET   {{url}}/odata/v2/etender-mstr/PO_APP_list?$filter=ID eq '3000022178' and ProcessCode eq 'H'
+# Authorization: Basic {{user}}:{{password}}
+
+
+# POST  {{url}}/odata/v2/etender-mstr/ecs_ip_data
+# Authorization: Basic {{user}}:{{password}}
+# Content-Type: application/json
+
+# {
+# 	"T_REF_NO": "3000000018",
+# 	"T_TYPE": "K",
+# 	"DEPT_USER_NAME": "A",
+#     "BIDDER_USER_ID" : "21004992,22006449,23001384,23001572"
+# }
+
+
+# PUT  {{url}}/odata/v2/etender-mstr/EtenderMstr(PurchaseNo='3300010525')
+# Authorization: Basic {{user}}:{{password}}
+# Content-Type: application/json
+
+# {
+# 	"PurchaseNo": "3300010525",
+# 	"DocumentStatus_code": "S",
+# 	"ProcessCode_code": "A",
+# 	"ceg": {
+# 		"Amt_Budget": "100.00",
+# 		"BAR_Att": false,
+# 		"B_Rate": "test",
+# 		"Backup_Qty": "test-Backup_Qty",
+# 		"Backup_Rate": "test-Backup_Rate",
+# 		"Backup_Uom": "test-Backup_Uom",
+# 		"Budget_Prov": "test",
+# 		"CostCenter": "test cost center",
+# 		"Description": "test-Description",
+# 		"EXP_FC_GST": "18.00",
+# 		"EXP_FC_GST_val": "90.00",
+# 		"EXP_Landed_Des": "Rupees Eighteen Lakh Three Thousand One Hundred Forty-One and Nine Paise",
+# 		"EXP_PF": 20,
+# 		"Est_Time": "120",
+# 		"Est_Time_By": "test-Est_Time_By",
+# 		"Exp_Dis": 0,
+# 		"Exp_FC": 500,
+# 		"Exp_GST_Set": 30,
+# 		"Exp_GST_Set_val": "86428.62",
+# 		"Exp_Insu_C": 0.05,
+# 		"Exp_Insu_val": "944.31",
+# 		"Exp_Landed": "1803141.09",
+# 		"Exp_TPI": 10,
+# 		"Exp_Tot_A_GST": "1888625.40",
+# 		"Exp_Tot_B_GST": "1600620.00",
+# 		"Exp_tot_Amt": "1600000.00",
+# 		"Exp_tot_Amt_Dis": "1600000.00",
+# 		"Finac": "test-Finac",
+# 		"GST_Percent": "18.00",
+# 		"GST_Vale": "288005.40",
+# 		"Guidline": "test-Guidline",
+# 		"Hist": "test-Hist",
+# 		"ID": "3000000064",
+# 		"Purcahse_Catag": null,
+# 		"PurchaseNo_PurchaseNo": "3000000064",
+# 		"Purchase_Group": null,
+# 		"Scope": "test-Scope",
+# 		"T_Aft_TPI": "1600030.00",
+# 		"T_B_ITC": "1889569.71",
+# 		"T_Val_E_Ins": "1888625.40",
+# 		"Tot_Amt": "1803141.09",
+# 		"Type_Ten": "test-Type_Ten",
+# 		"VettedBy": true,
+# 		"VettedBySubmit": true,
+# 		"VettedByval": "1000000.00",
+# 		"createdAt": "/Date(1736578293746)/",
+# 		"createdBy": "shivaraj@mrpl.co.in",
+# 		"modifiedAt": "/Date(1736581687093)/",
+# 		"modifiedBy": "abhishek@mrpl.co.in",
+# 		"items": [
+# 			{
+# 				"Basis_Est": "BUDGETERY_OFFER",
+# 				"Budget_Rate": "1600000.00",
+# 				"Description": " A33412A/B-ROTARY UNIT-INBOARD,",
+# 				"Escalate_Price": "0.00",
+# 				"Escalation": "0.00",
+# 				"Final_Est": "1600000.00",
+# 				"ID": "3000000064",
+# 				"Item_Code": "00010",
+# 				"Material": "1000056796",
+# 				"PO_Date": null,
+# 				"PO_Rate": "0.00",
+# 				"Plant": "PL01",
+# 				"Prev_PO": "",
+# 				"Qty": "1.000",
+# 				"ServiceCode": "",
+# 				"ServiceDes": "",
+# 				"Total_Amt": "1600000.00",
+# 				"UOM": "EA",
+# 				"createdAt": "/Date(1736578293746)/",
+# 				"createdBy": "shivaraj@mrpl.co.in",
+# 				"curr_code": null,
+# 				"interaction_ID": "3000000018",
+# 				"modifiedAt": "/Date(1736578293746)/",
+# 				"modifiedBy": "shivaraj@mrpl.co.in",
+# 				"serviceItem": "1",
+# 				"interaction": {
+# 					"__deferred": {
+# 						"uri": "https://port8080-workspaces-ws-z9tpn.in30.applicationstudio.cloud.sap,mrpl_etender_backend.dest:443/destinations/MRPL_ETENDER_BACKEND/odata/v2/etender-mstr/Ceg_Itm(ID='3000022196',Item_Code='00010',serviceItem='1',ServiceCode='')/interaction"
+# 					}
+# 				},
+# 				"curr": {
+# 					"__deferred": {
+# 						"uri": "https://port8080-workspaces-ws-z9tpn.in30.applicationstudio.cloud.sap,mrpl_etender_backend.dest:443/destinations/MRPL_ETENDER_BACKEND/odata/v2/etender-mstr/Ceg_Itm(ID='3000022196',Item_Code='00010',serviceItem='1',ServiceCode='')/curr"
+# 					}
+# 				},
+# 				"changes": {
+# 					"__deferred": {
+# 						"uri": "https://port8080-workspaces-ws-z9tpn.in30.applicationstudio.cloud.sap,mrpl_etender_backend.dest:443/destinations/MRPL_ETENDER_BACKEND/odata/v2/etender-mstr/Ceg_Itm(ID='3000022196',Item_Code='00010',serviceItem='1',ServiceCode='')/changes"
+# 					}
+# 				},
+# 				"__metadata": {
+# 					"type": "etender_mstr.Ceg_Itm",
+# 					"uri": "https://port8080-workspaces-ws-z9tpn.in30.applicationstudio.cloud.sap,mrpl_etender_backend.dest:443/destinations/MRPL_ETENDER_BACKEND/odata/v2/etender-mstr/Ceg_Itm(ID='3000022196',Item_Code='00010',serviceItem='1',ServiceCode='')"
+# 				}
+# 			}
+# 		],
+# 		"app": [],
+# 		"vetBy": [
+# 			{
+# 				"Emp_Auth_l": "VETTED BY CEG - INDENTING DEPT",
+# 				"Emp_Code": "",
+# 				"Emp_Desg": "",
+# 				"Emp_email": "",
+# 				"Emp_name": "",
+# 				"ID": "3000000018",
+# 				"Level": 0,
+# 				"Next_level": 1,
+# 				"Remark": null,
+# 				"Status": "Not Started",
+# 				"createdAt": "/Date(1736578293746)/",
+# 				"createdBy": "shivaraj@mrpl.co.in",
+# 				"interaction_ID": "3000022196",
+# 				"modifiedAt": "/Date(1736580195867)/",
+# 				"modifiedBy": "abhishek@mrpl.co.in",
+# 				"interaction": {
+# 					"__deferred": {
+# 						"uri": "https://port8080-workspaces-ws-z9tpn.in30.applicationstudio.cloud.sap,mrpl_etender_backend.dest:443/destinations/MRPL_ETENDER_BACKEND/odata/v2/etender-mstr/Ceg_VtBy(ID='3000022196',Level=0)/interaction"
+# 					}
+# 				},
+# 				"__metadata": {
+# 					"type": "etender_mstr.Ceg_VtBy",
+# 					"uri": "https://port8080-workspaces-ws-z9tpn.in30.applicationstudio.cloud.sap,mrpl_etender_backend.dest:443/destinations/MRPL_ETENDER_BACKEND/odata/v2/etender-mstr/Ceg_VtBy(ID='3000022196',Level=0)"
+# 				}
+# 			},
+# 			{
+# 				"Emp_Auth_l": "VETTED BY CEG - MATERIALS",
+# 				"Emp_Code": "",
+# 				"Emp_Desg": "",
+# 				"Emp_email": "",
+# 				"Emp_name": "",
+# 				"ID": "3000022196",
+# 				"Level": 1,
+# 				"Next_level": 2,
+# 				"Remark": null,
+# 				"Status": "Not Started",
+# 				"createdAt": "/Date(1736578293746)/",
+# 				"createdBy": "shivaraj@mrpl.co.in",
+# 				"interaction_ID": "3000022196",
+# 				"modifiedAt": "/Date(1736580195867)/",
+# 				"modifiedBy": "abhishek@mrpl.co.in",
+# 				"interaction": {
+# 					"__deferred": {
+# 						"uri": "https://port8080-workspaces-ws-z9tpn.in30.applicationstudio.cloud.sap,mrpl_etender_backend.dest:443/destinations/MRPL_ETENDER_BACKEND/odata/v2/etender-mstr/Ceg_VtBy(ID='3000022196',Level=1)/interaction"
+# 					}
+# 				},
+# 				"__metadata": {
+# 					"type": "etender_mstr.Ceg_VtBy",
+# 					"uri": "https://port8080-workspaces-ws-z9tpn.in30.applicationstudio.cloud.sap,mrpl_etender_backend.dest:443/destinations/MRPL_ETENDER_BACKEND/odata/v2/etender-mstr/Ceg_VtBy(ID='3000022196',Level=1)"
+# 				}
+# 			},
+# 			{
+# 				"Emp_Auth_l": "VETTED BY CEG - FINANCE",
+# 				"Emp_Code": "00012835",
+# 				"Emp_Desg": "ENGINEER",
+# 				"Emp_email": "arvind.choudhary@mrpl.co.in",
+# 				"Emp_name": "ARVIND CHOUDHARY",
+# 				"ID": "3000022196",
+# 				"Level": 2,
+# 				"Next_level": 2,
+# 				"Remark": null,
+# 				"Status": "Not Started",
+# 				"createdAt": "/Date(1736578293746)/",
+# 				"createdBy": "shivaraj@mrpl.co.in",
+# 				"interaction_ID": "3000022196",
+# 				"modifiedAt": "/Date(1736580195867)/",
+# 				"modifiedBy": "abhishek@mrpl.co.in",
+# 				"interaction": {
+# 					"__deferred": {
+# 						"uri": "https://port8080-workspaces-ws-z9tpn.in30.applicationstudio.cloud.sap,mrpl_etender_backend.dest:443/destinations/MRPL_ETENDER_BACKEND/odata/v2/etender-mstr/Ceg_VtBy(ID='3000022196',Level=2)/interaction"
+# 					}
+# 				},
+# 				"__metadata": {
+# 					"type": "etender_mstr.Ceg_VtBy",
+# 					"uri": "https://port8080-workspaces-ws-z9tpn.in30.applicationstudio.cloud.sap,mrpl_etender_backend.dest:443/destinations/MRPL_ETENDER_BACKEND/odata/v2/etender-mstr/Ceg_VtBy(ID='3000022196',Level=2)"
+# 				}
+# 			}
+# 		],
+# 		"PurchaseNo": {
+# 			"__deferred": {
+# 				"uri": "https://port8080-workspaces-ws-z9tpn.in30.applicationstudio.cloud.sap,mrpl_etender_backend.dest:443/destinations/MRPL_ETENDER_BACKEND/odata/v2/etender-mstr/Ceg_Header('3000022196')/PurchaseNo"
+# 			}
+# 		},
+# 		"changes": {
+# 			"__deferred": {
+# 				"uri": "https://port8080-workspaces-ws-z9tpn.in30.applicationstudio.cloud.sap,mrpl_etender_backend.dest:443/destinations/MRPL_ETENDER_BACKEND/odata/v2/etender-mstr/Ceg_Header('3000022196')/changes"
+# 			}
+# 		},
+# 		"__metadata": {
+# 			"type": "etender_mstr.Ceg_Header",
+# 			"uri": "https://port8080-workspaces-ws-z9tpn.in30.applicationstudio.cloud.sap,mrpl_etender_backend.dest:443/destinations/MRPL_ETENDER_BACKEND/odata/v2/etender-mstr/Ceg_Header('3000022196')"
+# 		}
+# 	}
+# }
+
+
+# ### Step 3: Upload File Content to the Created Entity
+# GET {{url}}/odata/v2/etender-mstr/Previous_PO?$filter=Material eq '6000105178' and Plant eq 'PL01'
+# # GET {{url}}/odata/v2/etender-mstr/Attachments(ID='3000022382',app_typ='ceg',gid='73772a01-07b8-4419-8827-3f11e5cf4dae')/content
+# Authorization: Basic {{user}}:{{password}}
+
+
+
+# ### Step 4: Upload File Content to the Created Entity
+# DELETE  {{url}}/odata/v2/etender-mstr/Attachments(ID='3000022382',app_typ='ceg',gid='73772a01-07b8-4419-8827-3f11e5cf4dae')
+# Authorization: Basic {{user}}:{{password}}

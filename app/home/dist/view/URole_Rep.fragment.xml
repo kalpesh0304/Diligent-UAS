@@ -1,0 +1,335 @@
+<core:FragmentDefinition
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:l="sap.ui.layout"
+    xmlns:f1="sap.ui.layout.form"
+    xmlns:f="sap.f"
+    xmlns:fb="sap.ui.comp.filterbar"
+    xmlns:core="sap.ui.core"
+    xmlns="sap.m"
+    xmlns:layout="sap.ui.layout"
+    xmlns:uxap="sap.uxap"
+    xmlns:svm="sap.ui.comp.smartvariants"
+    xmlns:upload="sap.m.upload"
+>
+    <!-- <uxap:ObjectPageLayout
+                    upperCaseAnchorBar="false"
+                    showFooter="false"
+                >
+                    <uxap:sections>
+
+                    <uxap:ObjectPageSection
+                            titleUppercase="false"
+                            id="Role_Rep_Header"
+                            title="Search"
+                        >
+                            <uxap:subSections>
+                                <uxap:ObjectPageSubSection
+                                    titleUppercase="false"
+                                >
+
+
+
+            <Label text="Risk Factor" />
+           <Select
+             selectedKey="{Role_Rep>/Risk_f}"
+			items="{AuthhCat_f>/}">
+		     <core:Item key="{Avt>key}" text="{Avt>Name}" />
+	        </Select>
+
+
+
+            <Label text="System" />
+            <Select
+             selectedKey="{Role_Rep>/System}"
+			items="{Sys>/}">
+		     <core:Item key="{Sys>key}" text="{Sys>Name}" />
+	        </Select>
+
+
+           <SearchField width="30%">
+           </SearchField>
+
+                                </uxap:ObjectPageSubSection>
+                            </uxap:subSections>
+                        </uxap:ObjectPageSection>
+
+
+                         <uxap:ObjectPageSection
+                            titleUppercase="false"
+                            id="Role_Rep_Item"
+                            title="Report"
+                        >
+                            <uxap:subSections>
+                                <uxap:ObjectPageSubSection
+                                    titleUppercase="false"
+                                >
+				<Table id="RoleRep" items="{/role}">
+                        <columns>
+                            <Column>
+                                <Text text="User"/>
+                            </Column>
+                            <Column>
+                                <Text text="Rule"/>
+                            </Column>
+                            <Column>
+                                <Text text="Severity"/>
+                            </Column>
+                            <Column>
+                                <Text text="Status"/>
+                            </Column>
+                        </columns>
+                        <items>
+                            <ColumnListItem>
+                                <cells>
+                                    <Text text="{user}"/>
+                                    <Text text="{rule}"/>
+                                    <ObjectStatus text="{severity}" state="{statusState}"/>
+                                    <Text text="{status}"/>
+                                </cells>
+                            </ColumnListItem>
+                        </items>
+                    </Table>
+                        </uxap:ObjectPageSubSection>
+                            </uxap:subSections>
+                        </uxap:ObjectPageSection>
+
+    </uxap:sections>
+
+ </uxap:ObjectPageLayout> -->
+<!-- 
+   <uxap:ObjectPageLayout
+                    upperCaseAnchorBar="false"
+                    showFooter="false"
+                >
+                    <uxap:sections>
+
+  <uxap:ObjectPageSection
+                            titleUppercase="false"
+                            id="Ro_Header"
+                            title="Search"
+                        >
+                            <uxap:subSections>
+                                <uxap:ObjectPageSubSection
+                                    titleUppercase="false"
+                                > -->
+    <f1:SimpleForm  >
+        <f1:content>
+                                <!-- <HBox > -->
+             <GenericTile
+                class="sapUiTinyMarginBegin sapUiTinyMarginTop tileLayout"
+                header="Total Conflicts"
+                press="onPress"
+                frameType="OneByHalf"
+            >
+                <TileContent unit="">
+                    <NumericContent
+                        scale=""
+                        value="4"
+                        valueColor="Neutral"
+                        indicator="None"
+                        withMargin="false"
+                    />
+                </TileContent>
+            </GenericTile>
+
+            <GenericTile
+                class="sapUiTinyMarginBegin sapUiTinyMarginTop tileLayout"
+                header="Critical"
+                press="onPress"
+                frameType="OneByHalf"
+            >
+                <TileContent unit="">
+                    <NumericContent
+                        scale=""
+                        value="1"
+                        valueColor="Error"
+                        indicator="None"
+                        withMargin="false"
+                    />
+                </TileContent>
+            </GenericTile>
+
+             <GenericTile
+                class="sapUiTinyMarginBegin sapUiTinyMarginTop tileLayout"
+                header="High"
+                press="onPress"
+                frameType="OneByHalf"
+            >
+                <TileContent unit="">
+                    <NumericContent
+                        scale=""
+                        value="1"
+                        valueColor="Critical"
+                        indicator="None"
+                        withMargin="false"
+                    />
+                </TileContent>
+            </GenericTile>
+            <!-- </HBox> -->
+                    </f1:content>
+    </f1:SimpleForm>
+  <!-- </uxap:ObjectPageSubSection>
+                            </uxap:subSections>
+                        </uxap:ObjectPageSection>
+    </uxap:sections>
+
+ </uxap:ObjectPageLayout> -->
+
+    <f:DynamicPage headerExpanded="{/headerExpanded}">
+        <f:title>
+            <f:DynamicPageTitle>
+                <!-- <f:heading>
+						<svm:SmartVariantManagement id="svm" showExecuteOnSelection="true" />
+					</f:heading> -->
+                <!-- <f:expandedContent>
+						<Label id="expandedLabel" text="No filters active" />
+					</f:expandedContent>
+					<f:snappedContent>
+						<Label id="snappedLabel" text="No filters active" />
+					</f:snappedContent> -->
+					
+            </f:DynamicPageTitle>
+        </f:title>
+        <f:header>
+            <f:DynamicPageHeader>
+                <f:content>
+                    <fb:FilterBar
+                        id="filterbar2"
+                        persistencyKey="myPersKey"
+                        useToolbar="false"
+                        search=".onSearch"
+                        filterChange=".onFilterChange"
+                        afterVariantLoad=".onAfterVariantLoad"
+                    >
+                        <fb:filterGroupItems>
+                            <fb:FilterGroupItem
+                                name="Search"
+                                label="Search"
+                                groupName="Group1"
+                                visibleInFilterBar="true"
+                            >
+                                <fb:control>
+                                    <SearchField />
+                                </fb:control>
+                            </fb:FilterGroupItem>
+                            <fb:FilterGroupItem
+                                name="Category"
+                                label="Category"
+                                groupName="Group1"
+                                visibleInFilterBar="true"
+                            >
+                                <fb:control>
+                                    <MultiComboBox
+                                        name="Category"
+                                        selectionChange=".onSelectionChange"
+                                        items="{AuthhCat_f>/}"
+                                        showSelectAll="true"
+                                    >
+                                        <core:Item
+                                            key="{AuthhCat_f>key}"
+                                            text="{AuthhCat_f>Name}"
+                                        />
+                                    </MultiComboBox>
+                                </fb:control>
+                            </fb:FilterGroupItem>
+                            <fb:FilterGroupItem
+                                name="System"
+                                label="System"
+                                groupName="Group1"
+                                visibleInFilterBar="true"
+                            >
+                                <fb:control>
+                                    <MultiComboBox
+                                        name="System"
+                                        selectionChange=".onSelectionChange"
+                                        items="{Sys>/}"
+                                        showSelectAll="true"
+                                    >
+                                        <core:Item
+                                            key="{Sys>key}"
+                                            text="{Sys>Name}"
+                                        />
+                                    </MultiComboBox>
+                                </fb:control>
+                            </fb:FilterGroupItem>
+                        </fb:filterGroupItems>
+                    </fb:FilterBar>
+                </f:content>
+            </f:DynamicPageHeader>
+        </f:header>
+        <f:content>
+
+            <Table
+                id="User_R_Rep"
+                inset="false"
+                items="{User_Rep>/RoleList}"
+            >
+                <columns>
+                    <Column
+                        minScreenWidth="Desktop"
+                        width="12em"
+                        demandPopin="true"
+                    >
+                        <Text text="Role ID" />
+                    </Column>
+                    <Column
+                        minScreenWidth="Desktop"
+                        width="18em"
+                        demandPopin="true"
+                    >
+                        <Text text="Role Name" />
+                    </Column>
+                    <Column
+                        minScreenWidth="Tablet"
+                        width="12em"
+                        demandPopin="true"
+                    >
+                        <Text text="Risk Factor" />
+                    </Column>
+                    <Column
+                        minScreenWidth="Tablet"
+                        width="8em"
+                        demandPopin="true"
+                    >
+                        <Text text="System" />
+                    </Column>
+                    <Column
+                        minScreenWidth="Tablet"
+                        width="8em"
+                        demandPopin="true"
+                    >
+                        <Text text="User" />
+                    </Column>
+                    <Column
+                        minScreenWidth="Tablet"
+                        demandPopin="true"
+                    >
+                        <Text text="Criticality" />
+                    </Column>
+                </columns>
+
+                <items>
+                    <ColumnListItem vAlign="Middle">
+                        <cells>
+                            <Text text="{User_Rep>Id}" />
+                            <Text text="{User_Rep>Name}" />
+                            <Text text="{User_Rep>Rule_Name}" />
+                            <Text text="{User_Rep>System}" />
+                            <!-- <Text text="{User_Rep>User}" /> -->
+                              <ObjectStatus
+                                text="{User_Rep>User}"
+                                state="Error"
+                                icon="sap-icon://visits"
+                                active="true"
+                            />
+                            <ObjectStatus
+                                text="{User_Rep>RiskCattxt}"
+                                state="{User_Rep>RState}"
+                            />
+                        </cells>
+                    </ColumnListItem>
+                </items>
+            </Table>
+        </f:content>
+    </f:DynamicPage>
+</core:FragmentDefinition>

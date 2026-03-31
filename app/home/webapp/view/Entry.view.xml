@@ -78,7 +78,24 @@
                     showFooter="false"
                 >
                     <uxap:sections>
-                        <uxap:ObjectPageSection
+
+                     <uxap:ObjectPageSection
+                            titleUppercase="false"
+                            id="SOD_C"
+                            title="SOD Rules"
+                        >
+                            <uxap:subSections>
+                                <uxap:ObjectPageSubSection
+                                    titleUppercase="false"
+                                >
+                                    <core:Fragment
+                                        fragmentName="diligent.com.uas.home.view.Sodrule_Create_Tab"
+                                        type="XML"
+                                    />
+                                </uxap:ObjectPageSubSection>
+                            </uxap:subSections>
+                        </uxap:ObjectPageSection>
+                        <!-- <uxap:ObjectPageSection
                             titleUppercase="false"
                             id="SOD_C"
                             title="Rule Header"
@@ -109,26 +126,26 @@
                                     />
                                 </uxap:ObjectPageSubSection>
                             </uxap:subSections>
-                        </uxap:ObjectPageSection>
+                        </uxap:ObjectPageSection> -->
                     </uxap:sections>
                     <uxap:footer>
                         <OverflowToolbar>
                             <!--  First button on the left  -->
                             <!--  Spacer to push the next buttons to the right  -->
-                            <Button
+                            <!-- <Button
                                 id="errorMessage"
                                 icon="sap-icon://error"
                                 type="Negative"
                                 press="onMessagePopoverPress"
                                 visible="{= ${messageModel>/messages}.length > 0 }"
-                            />
-                            <ToolbarSpacer />
+                            /> -->
+                            <!-- <ToolbarSpacer /> -->
                             <!--  Buttons on the right  -->
-                            <Button
+                            <!-- <Button
                                 text="{i18n>master_save}"
                                 press="etenderMasterSave"
                                 enabled="{parts: [{path: 'inputEnableModel>/isInputEnabled'},{path: 'inputEnableModel>/vettedbyisEnable'}],formatter: '.formatter.vettedbyEnbaleSave' }"
-                            />
+                            /> -->
                             <!-- <Button text="{i18n>submit}" press="onSubmitCegMaster" enabled="{parts: [{path: 'inputEnableModel>/isInputEnabled'},{path: 'inputEnableModel>/vettedbyisEnable'}],formatter: '.formatter.vettedbyEnbaleSave' }"/> -->
                             <!--  <m:Button text="Test Data" press="testData" enabled="{inputEnableModel>/isInputEnabled}" />  -->
                         </OverflowToolbar>
@@ -147,14 +164,130 @@
                     />
                 </MessagePopover>
             </Page>
-            <Page
+            <!-- <Page
                 id="Conflicts"
                 title="Conflicts"
                 titleAlignment="Center"
                 backgroundDesign="Solid"
                 showNavButton="false"
                 navButtonPress=".onPressDetailBack"
-            />
+            >
+            </Page> -->
+            <Page
+                id="UserA"
+                title="User Access"
+                titleAlignment="Center"
+                backgroundDesign="Solid"
+                showNavButton="false"
+                navButtonPress=".onPressDetailBack">
+                <core:Fragment
+                fragmentName="diligent.com.uas.home.view.User_Creataion"
+                                        type="XML"
+                />
+                </Page>
+            <Page
+                id="Report"
+                title="Reports"
+                titleAlignment="Center"
+                backgroundDesign="Solid"
+                showNavButton="false"
+                navButtonPress=".onPressDetailBack">
+                <core:Fragment
+                fragmentName="diligent.com.uas.home.view.Conflict_overview"
+                                        type="XML"
+                />
+               
+            </Page>
+            <Page
+                id="Setting"
+                title="Settings"
+                titleAlignment="Center"
+                backgroundDesign="Solid"
+                showNavButton="false"
+                navButtonPress=".onPressDetailBack">
+                 <Text text="Coming Soon....."></Text>
+            </Page>
+            
+            <Page
+                id="SOD_R_I"
+                title="SOD"
+                titleAlignment="Center"
+                backgroundDesign="Solid"
+                showNavButton="true"
+                navButtonPress=".onPressDetailBack">
+                <core:Fragment
+                fragmentName="diligent.com.uas.home.view.Sodrule_Create_Item_overview"
+                                        type="XML"
+                />
+            </Page>
+
+                <Page
+                id="SOD_Rep_Role"
+                title="Role Conflict Report"
+                titleAlignment="Center"
+                backgroundDesign="Solid"
+                showNavButton="true"
+                navButtonPress=".onPressDetailBack">
+                <core:Fragment
+                fragmentName="diligent.com.uas.home.view.Role_conflict_Rep"
+                                        type="XML"
+                />
+            </Page>
+
+             <Page
+                id="SOD_Rep_User"
+                title="User Report"
+                titleAlignment="Center"
+                backgroundDesign="Solid"
+                showNavButton="true"
+                navButtonPress=".onPressDetailBack">
+                <core:Fragment
+                fragmentName="diligent.com.uas.home.view.User_conflict_Rep"
+                                        type="XML"
+                />
+            </Page>
+
+             <Page
+                id="SOD_Rep_URole"
+                title="User-Role Conflicts"
+                titleAlignment="Center"
+                backgroundDesign="Solid"
+                showNavButton="true"
+                navButtonPress=".onPressDetailBack">
+                <core:Fragment
+                fragmentName="diligent.com.uas.home.view.URole_Rep"
+                                        type="XML"
+                />
+            </Page>
+
+             <Page
+                id="SOD_Rep_Dor"
+                title="Dormant User Access"
+                titleAlignment="Center"
+                backgroundDesign="Solid"
+                showNavButton="true"
+                navButtonPress=".onPressDetailBack">
+                <core:Fragment
+                fragmentName="diligent.com.uas.home.view.Dor_Rep"
+                                        type="XML"
+                />
+            </Page>
+
+             <Page
+                id="SOD_Rep_Ter"
+                title="Terminated User Access "
+                titleAlignment="Center"
+                backgroundDesign="Solid"
+                showNavButton="true"
+                navButtonPress=".onPressDetailBack">
+                <core:Fragment
+                fragmentName="diligent.com.uas.home.view.Ter_Rep"
+                                        type="XML"
+                />
+            </Page>
+
+            
+            
         </detailPages>
         <masterPages>
             <Page
@@ -171,6 +304,7 @@
                         title="Dashboard"
                         icon="sap-icon://home"
                         selected="true"
+                        type="Active"
                         custom:to="detail"
                     />
                     <StandardListItem
@@ -179,35 +313,35 @@
                         type="Active"
                         custom:to="SoD"
                     />
-                    <StandardListItem
+                    <!-- <StandardListItem
                         title="Conflicts"
                         icon="sap-icon://alert"
                         type="Active"
                         custom:to="Conflicts"
-                    />
+                    /> -->
                     <StandardListItem
                         title="User Access"
                         icon="sap-icon://user-edit"
                         type="Active"
-                        custom:to="detail"
+                        custom:to="UserA"
                     />
                     <StandardListItem
                         title="Reports"
                         icon="sap-icon://pie-chart"
                         type="Active"
-                        custom:to="detail"
+                        custom:to="Report"
                     />
-                    <StandardListItem
+                    <!-- <StandardListItem
                         title="All Insights"
                         icon="sap-icon://lightbulb"
                         type="Active"
                         custom:to="detail"
-                    />
+                    /> -->
                     <StandardListItem
                         title="Settings"
                         icon="sap-icon://action-settings"
                         type="Active"
-                        custom:to="detail"
+                        custom:to="Setting"
                     />
                 </List>
             </Page>

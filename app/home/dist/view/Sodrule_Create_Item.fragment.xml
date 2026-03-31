@@ -1,0 +1,88 @@
+<core:FragmentDefinition 
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:l="sap.ui.layout"
+    xmlns:f="sap.ui.layout.form"
+    xmlns:core="sap.ui.core"
+    xmlns="sap.m"
+    xmlns:layout="sap.ui.layout"
+    xmlns:uxap="sap.uxap"
+    xmlns:upload="sap.m.upload"
+>
+    <Table
+        id="SoD_itm_Table"
+        items="{SoD_Item>/SoDIList}"
+        busy="{inputEnableModel>/busy}"
+    >
+        <headerToolbar>
+            <Toolbar>
+                <ToolbarSpacer />
+                <SearchField width="30%">
+                </SearchField>
+                <Button
+                    icon="sap-icon://add"
+                    press="onCoNAddItem"
+                    enabled="true"
+                />
+                <Button
+                    icon="sap-icon://upload"
+                    tooltip="Excel Upload"
+                    press="onCoNExcel"
+                    enabled="true"
+                />
+            </Toolbar>
+        </headerToolbar>
+        <columns>
+            <Column>
+                <Text text="Conflict ID" />
+            </Column>
+            <Column>
+                <Text text="Conflict Name" />
+            </Column>
+            <Column>
+                <Text text="Auth 1" />
+            </Column>
+            <Column>
+                <Text text="Value" />
+            </Column>
+            <Column>
+                <Text text="Actvt" />
+            </Column>
+            <Column>
+                <Text text="Auth 2" />
+            </Column>
+            <Column>
+                <Text text="Value" />
+            </Column>
+            <Column>
+                <Text text="Actvt" />
+            </Column>
+             <Column>
+                <Text text="Risk Category" />
+            </Column>
+            <Column width="5%" hAlign="Right" minScreenWidth="Tablet" demandPopin="true">
+             <Text text=""/>
+            </Column>
+
+            <Column width="5%" hAlign="Right" minScreenWidth="Tablet" demandPopin="true">
+             <Text text=""/>
+            </Column>
+        </columns>
+        <items>
+            <ColumnListItem>
+                <cells>
+                    <Text text="{SoD_Item>ConfId}" />
+                    <Text text="{SoD_Item>ConfName}" />
+                    <Text text="{SoD_Item>AuthTyp1txt}" />
+                    <Text text="{SoD_Item>AuthVal1}" />
+                    <Text text="{SoD_Item>AuthActvt1txt}" />
+                    <Text text="{SoD_Item>AuthTyp2txt}" />
+                    <Text text="{SoD_Item>AuthVal2}" />
+                    <Text text="{SoD_Item>AuthActvt2txt}" />
+                    <ObjectStatus text="{SoD_Item>RiskCattxt}" state="{SoD_Item>RState}"/>
+                    <Button press="onCoNchange" icon="sap-icon://edit" enabled="true"/>
+                    <Button press="onCoNdelete" icon="sap-icon://delete" enabled="true"/>
+                </cells>
+            </ColumnListItem>
+        </items>
+    </Table>
+</core:FragmentDefinition>

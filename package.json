@@ -6,9 +6,13 @@
   "license": "UNLICENSED",
   "private": true,
   "dependencies": {
+    "@cap-js-community/odata-v2-adapter": "^1.13.1",
+    "@sap-cloud-sdk/http-client": "^3.20.0",
+    "@sap-cloud-sdk/openapi-generator": "^3.20.0",
     "@sap/cds": "^8",
-    "express": "^4",
-    "@sap/xssec": "^4"
+    "@sap/xssec": "^4",
+    "exceljs": "^4.4.0",
+    "express": "^4"
   },
   "devDependencies": {
     "@cap-js/cds-types": "^0.8.0",
@@ -18,9 +22,13 @@
   "scripts": {
     "start": "cds-serve",
     "watch-home": "cds watch --open home/webapp/index.html?sap-ui-xx-viewCache=false",
-    "undeploy": "cf undeploy User_Access_Shield_Tool --delete-services --delete-service-keys --delete-service-brokers",
+    "undeploy": "cf undeploy diligentcomuashome --delete-services --delete-service-keys --delete-service-brokers",
     "build": "rimraf resources mta_archives && mbt build --mtar archive",
-    "deploy": "cf deploy mta_archives/archive.mtar --retries 1"
+    "kill": "kill -9 $(lsof -PiTCP -sTCP:LISTEN | grep 4004 | awk '{print $2}')",
+    "deploy": "fiori cfDeploy",
+    "deploy-config": "fiori add deploy-config",
+    "build:cf": "ui5 build preload --clean-dest --config ui5-deploy.yaml --include-task=generateCachebusterInfo",
+    "build:mta": "rimraf resources mta_archives && mbt build"
   },
   "sapux": [
     "app/home"
@@ -30,7 +38,23 @@
       "auth": "mocked",
       "connectivity": true,
       "destinations": true,
-      "html5-repo": true
-    }
+      "odata_api": {
+        "kind": "odata-v2",
+        "csrf": true,
+        "csrfInBatch": true,
+        "credentials": {
+          "destination": "S2A",
+          "forwardAuthToken": true
+        }
+      },
+      "cov2ap": {
+        "plugin": true
+      }
+    },
+    "server": {
+      "index": true,
+      "compression": false
+    },
+    "html5-repo": true
   }
 }

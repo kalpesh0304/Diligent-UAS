@@ -7,7 +7,7 @@
           "groups": [
             {
               "id": "UAS",
-              "title": "USer Access Shield",
+              "title": "User Access Shield",
               "isPreset": true,
               "isVisible": true,
               "isGroupLocked": false,
@@ -16,7 +16,7 @@
                   "id": "uas",
                   "tileType": "sap.ushell.ui.tile.StaticTile",
                   "properties": {
-                    "title": "USer Access Shield",
+                    "title": "User Access Shield",
                     "targetURL": "#uas-manage"
                   }
                 }
@@ -38,7 +38,7 @@
             "uas": {
               "semanticObject": "uas",
               "action": "manage",
-              "title": "USer Access Shield",
+              "title": "User Access Shield",
               "signature": {
                 "parameters": {},
                 "additionalParameters": "allowed"
